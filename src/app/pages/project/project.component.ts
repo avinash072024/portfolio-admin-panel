@@ -248,6 +248,27 @@ export class ProjectComponent implements OnInit, OnDestroy {
     });
   }
 
+  updateProjectVisibility(project: Project): void {
+    this.toastr.clear();
+    const showOnResume = project.showOnResume === false;
+    this.spinner.show();
+    this.projectService.updateProjectVisibility(project._id, showOnResume).subscribe({
+      next: (res: any) => {
+        this.spinner.hide();
+        if (res?.success) {
+          this.getProjects(true);
+          this.toastr.success(res?.message);
+        } else {
+          this.toastr.error(res?.message);
+        }
+      },
+      error: (err: any) => {
+        this.spinner.hide();
+        this.toastr.error(err?.error?.message || err?.message || 'Failed to update status. Please try again.');
+      }
+    });
+  }
+
   openBulkDeleteModal(): void {
     if (this.selectedIds.size === 0) return;
     this.showBulkDeleteModal = true;

@@ -78,9 +78,15 @@
                             </button>
                         </td>
                         <td class="text-center">
-                            <span class="project-resume-badge rounded-3" [class.is-visible]="project.showOnResume">
+                            <!-- <span class="project-resume-badge rounded-3" [class.is-visible]="project.showOnResume">
                                 {{ project.showOnResume ? 'Yes' : 'No' }}
-                            </span>
+                            </span> -->
+                            <button type="button" class="btn btn-sm rounded-pill px-3"
+                                [ngClass]="project.showOnResume === false ? 'btn-secondary' : 'btn-primary'"
+                                (click)="updateProjectVisibility(project)"
+                                [attr.aria-label]="(project.showOnResume === false ? 'Hide from Resume' : 'Show on Resume ') + project.title">
+                                {{ project.showOnResume === false ? 'Hidden' : 'Visible' }}
+                            </button>
                         </td>
                         <td class="text-center">
                             <span class="project-category rounded-3">

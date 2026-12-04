@@ -61,6 +61,10 @@ export class ProjectsService {
     return this.http.patch(`${this.apiUrl1}/${id}/status`, { isActive });
   }
 
+  updateProjectVisibility(id: string, showOnResume: boolean): Observable<any> {
+    return this.http.patch(`${this.apiUrl1}/${id}/visibility`, { showOnResume });
+  }
+
   // project categories
   getProjectCategories(): Observable<any> {
     return this.http.get(this.apiUrl2);
@@ -81,5 +85,4 @@ export class ProjectsService {
   addMultipleProjectCategories(data: any[]): Observable<any> {
     return this.http.post(`${this.apiUrl2}/bulk`, data);
   }
-
 }
