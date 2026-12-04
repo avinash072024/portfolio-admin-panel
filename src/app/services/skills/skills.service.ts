@@ -71,4 +71,8 @@ export class SkillsService {
   updateSkillCategory(id: string, data: any): Observable<any> {
     return this.http.put(`${this.apiUrl2}/${id}`, data);
   }
+
+  addMultipleSkillCategories(data: any[]): Observable<any> {
+    return this.http.post(`${this.apiUrl2}/bulk`, data);
+  }
 }

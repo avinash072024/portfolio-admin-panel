@@ -117,6 +117,12 @@ $primary-skin: var(--primary-color, var(--bs-primary));
     color: var(--bs-danger);
 }
 
+.empty-state {
+	padding: 3rem 1rem !important;
+	color: var(--bs-secondary-color);
+	text-align: center;
+}
+
 /* ── Responsive ── */
 @media (max-width: 767.98px) {
 

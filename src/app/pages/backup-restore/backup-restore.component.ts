@@ -12,7 +12,7 @@ import { ServicesService } from '../../services/service/services.service';
 import { SkillsService } from '../../services/skills/skills.service';
 import { VisitorService } from '../../services/visitor/visitor.service';
 
-type BackupType = 'education' | 'experience' | 'services' | 'projects' | 'skills' | 'visitors' | 'feedback';
+type BackupType = 'education' | 'experience' | 'services' | 'project categories' | 'projects' | 'skill categories' | 'skills' | 'visitors' | 'feedback';
 type BackupRecord = Record<string, unknown>;
 
 @Component({
@@ -27,7 +27,9 @@ export class BackupRestoreComponent {
     { value: 'education', label: 'Educations' },
     { value: 'experience', label: 'Experiences' },
     { value: 'services', label: 'Services' },
+    { value: 'project categories', label: 'Project Categories' },
     { value: 'projects', label: 'Projects' },
+    { value: 'skill categories', label: 'Skill Categories' },
     { value: 'skills', label: 'Skills' },
     { value: 'visitors', label: 'Website Visitors' },
     { value: 'feedback', label: 'Feedbacks' }
@@ -71,6 +73,7 @@ export class BackupRestoreComponent {
   }
 
   async importBackup(): Promise<void> {
+    debugger;
     if (this.isImporting) return;
     if (this.backupForm.invalid) {
       this.submitted = true;
@@ -124,7 +127,7 @@ export class BackupRestoreComponent {
         }
 
         this.importedCount = preparedRecords.length;
-        this.toastr.success(`${this.importedCount} ${this.selectedBackup} ${this.importedCount > 1 ? 'records': 'record'} restored successfully.`);
+        this.toastr.success(`${this.importedCount} ${this.selectedBackup} ${this.importedCount > 1 ? 'records' : 'record'} restored successfully.`);
       } catch (error: unknown) {
         this.toastr.error(this.getErrorMessage(error));
       }
@@ -151,8 +154,12 @@ export class BackupRestoreComponent {
         return this.experienceService.addMultipleExperience(records);
       case 'services':
         return this.servicesService.addMultipleServices(records);
+      case 'project categories':
+        return this.projectsService.addMultipleProjectCategories(records);
       case 'projects':
         return this.projectsService.addMultipleProjects(records);
+      case 'skill categories':
+        return this.skillsService.addMultipleSkillCategories(records);
       case 'skills':
         return this.skillsService.addMultipleSkills(records);
       case 'visitors':
@@ -166,9 +173,9 @@ export class BackupRestoreComponent {
 
   private prepareRecord(record: BackupRecord): BackupRecord {
     const payload = { ...record };
-    delete payload['_id'];
-    delete payload['id'];
-    delete payload['__v'];
+    // delete payload['_id'];
+    // delete payload['id'];
+    // delete payload['__v'];
 
     if (this.selectedBackup === 'projects' || this.selectedBackup === 'skills') {
       const category = payload['category'];

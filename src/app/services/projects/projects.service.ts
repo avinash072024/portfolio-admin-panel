@@ -78,4 +78,8 @@ export class ProjectsService {
     return this.http.put(`${this.apiUrl2}/${id}`, data);
   }
 
+  addMultipleProjectCategories(data: any[]): Observable<any> {
+    return this.http.post(`${this.apiUrl2}/bulk`, data);
+  }
+
 }

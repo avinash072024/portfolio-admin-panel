@@ -45,25 +45,29 @@ export class DataBackupComponent implements OnInit {
   educations: any[] = [];
   experiences: any[] = [];
   services: any[] = [];
+  projectCategories: any[] = [];
   projects: any[] = [];
+  skillCategories: any[] = [];
   skills: any[] = [];
   feedbacks: any[] = [];
   visitors: any[] = [];
 
   ngOnInit(): void {
-    this.dataBackupTable = [
-      { sectionTitle: 'Education', totalItems: 0, activeItems: 0, inactiveItems: 0 },
-      { sectionTitle: 'Experience', totalItems: 0, activeItems: 0, inactiveItems: 0 },
-      { sectionTitle: 'Services', totalItems: 0, activeItems: 0, inactiveItems: 0 },
-      { sectionTitle: 'Projects', totalItems: 0, activeItems: 0, inactiveItems: 0 },
-      { sectionTitle: 'Skills', totalItems: 0, activeItems: 0, inactiveItems: 0 },
-      { sectionTitle: 'Visitor', totalItems: 0, activeItems: 0, inactiveItems: 0 },
-      { sectionTitle: 'Feedback', totalItems: 0, activeItems: 0, inactiveItems: 0 }
-    ]
+    // this.dataBackupTable = [
+    //   { sectionTitle: 'Education', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Experience', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Services', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Projects Categories', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Projects', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Skills Categories', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Skills', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Visitor', totalItems: 0, activeItems: 0, inactiveItems: 0 },
+    //   { sectionTitle: 'Feedback', totalItems: 0, activeItems: 0, inactiveItems: 0 }
+    // ]
 
     this.loadAllData();
     this.socketService
-      .onRefreshOrDataUpdated(['educations', 'education', 'experiences', 'experience', 'services', 'service', 'projects', 'project', 'skills', 'skill', 'feedbacks', 'feedback', 'visitors', 'visitor'])
+      .onRefreshOrDataUpdated(['educations', 'education', 'experiences', 'experience', 'services', 'service', 'project-category', 'project-categories', 'projects', 'project', 'skill-category', 'skill-categories', 'skills', 'skill', 'feedbacks', 'feedback', 'visitors', 'visitor'])
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => this.loadAllData());
   }
@@ -74,7 +78,9 @@ export class DataBackupComponent implements OnInit {
       educations: this.educationService.getEducation(),
       experiences: this.experienceService.getExperience(),
       services: this.servicesService.getServices(),
+      projectCategories: this.projectService.getProjectCategories(),
       projects: this.projectService.getProjectsAll(),
+      skillCategories: this.skillsService.getSkillCategories(),
       skills: this.skillsService.getSkillsAll(),
       feedbacks: this.feedbackService.getFeedbacks(),
       visitors: this.visitorService.getVisitor()
@@ -83,8 +89,10 @@ export class DataBackupComponent implements OnInit {
         this.educations = res.educations?.educations || res.educations || [];
         this.experiences = res.experiences?.experiences || res.experiences || [];
         this.services = res.services?.services || res?.services || [];
+        this.projectCategories = res.projectCategories?.categories || res?.projectCategories || [];
         this.projects = res.projects?.projects || res?.projects || [];
         this.skills = res.skills?.skills || res?.skills || [];
+        this.skillCategories = res.skillCategories?.categories || res?.skillCategories || [];
         this.feedbacks = res.feedbacks?.feedback || res?.feedback || [];
         this.visitors = res.visitors?.Visitors || res?.Visitors || [];
 
@@ -105,7 +113,9 @@ export class DataBackupComponent implements OnInit {
       { sectionTitle: 'Education', data: this.educations },
       { sectionTitle: 'Experience', data: this.experiences },
       { sectionTitle: 'Services', data: this.services },
+      { sectionTitle: 'Project Categories', data: this.projectCategories },
       { sectionTitle: 'Projects', data: this.projects },
+      { sectionTitle: 'Skill Categories', data: this.skillCategories },
       { sectionTitle: 'Skills', data: this.skills },
       { sectionTitle: 'Visitor', data: this.visitors },
       { sectionTitle: 'Feedback', data: this.feedbacks }
@@ -113,7 +123,6 @@ export class DataBackupComponent implements OnInit {
 
     this.dataBackupTable = sections.map(section => {
       const data = section.data || [];
-
       return {
         sectionTitle: section.sectionTitle,
         totalItems: data.length,
@@ -146,12 +155,26 @@ export class DataBackupComponent implements OnInit {
         }
         this.downloadBackup(this.services, section);
         break;
+      case 'Project Categories':
+        if (this.projectCategories.length === 0) {
+          this.toastr.warning('No project categories data available to download.');
+          return;
+        }
+        this.downloadBackup(this.projectCategories, section);
+        break;
       case 'Projects':
         if (this.projects.length === 0) {
           this.toastr.warning('No projects data available to download.');
           return;
         }
         this.downloadBackup(this.projects, section);
+        break;
+      case 'Skill Categories':
+        if (this.skills.length === 0) {
+          this.toastr.warning('No skill categories data available to download.');
+          return;
+        }
+        this.downloadBackup(this.skillCategories, section);
         break;
       case 'Skills':
         if (this.skills.length === 0) {
